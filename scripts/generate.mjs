@@ -129,12 +129,20 @@ async function fetchPullRequests(token, login) {
           pullRequests(first: 100, after: $after, orderBy: { field: CREATED_AT, direction: DESC }) {
             pageInfo { hasNextPage endCursor }
             nodes {
+              number
               title
               url
               state
               createdAt
               mergedAt
               closedAt
+              timelineItems(last: 5, itemTypes: [CLOSED_EVENT]) {
+                nodes {
+                  ... on ClosedEvent {
+                    closer { __typename }
+                  }
+                }
+              }
               repository {
                 nameWithOwner
                 url
@@ -195,6 +203,25 @@ async function fetchIssueCountsByRepo(token, login) {
     after = conn.pageInfo.endCursor;
   }
   return counts;
+}
+
+function closedByCommit(pr) {
+  return (pr.timelineItems?.nodes || []).some((e) => e?.closer?.__typename === 'Commit');
+}
+
+function normalizeTitle(s) {
+  return String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
+}
+
+function matchesDefaultBranchCommit(pr, commits) {
+  if (!Array.isArray(commits) || commits.length === 0) return false;
+  const prTitle = normalizeTitle(pr.title);
+  const prRefRe = new RegExp(`(?<!\\w)#${pr.number}(?!\\d)`);
+  return commits.some((c) => {
+    const msg = c?.commit?.message || '';
+    const headline = normalizeTitle(msg.split('\n')[0]);
+    return prRefRe.test(msg) || (prTitle.length >= 8 && headline === prTitle);
+  });
 }
 
 function escapeXml(str) {
@@ -451,13 +478,23 @@ async function main() {
     const openPrs = includeOpenPrs ? repoPrs.filter((p) => p.state === 'OPEN') : [];
     const hasDefaultBranchCommit = committedRepos.has(key);
 
-    let acceptedPrs = [...mergedPrs, ...openPrs];
-    // Handle upstream mirror workflows (like NSA Ghidra) where the commit lands on
-    // the default branch and GitHub marks the corresponding PR as CLOSED.
-    if (acceptedPrs.length === 0 && hasDefaultBranchCommit) {
+    const acceptedPrs = [...mergedPrs, ...openPrs];
+    // Handle upstream mirror / cherry-pick workflows (e.g. NSA Ghidra) where a commit
+    // lands on the default branch and GitHub marks the PR as CLOSED instead of MERGED.
+    // Only count a closed PR if GitHub links its closing commit OR it matches one of
+    // the author's landed commits on the default branch (so rejected PRs stay excluded).
+    if (hasDefaultBranchCommit) {
       const closedPrs = repoPrs.filter((p) => p.state === 'CLOSED');
-      if (closedPrs.length > 0) {
-        acceptedPrs = closedPrs;
+      const needsCommitLookup = closedPrs.filter((p) => !closedByCommit(p));
+      let repoCommits = null;
+      if (needsCommitLookup.length > 0) {
+        const [owner, name] = committedRepos.get(key).nameWithOwner.split('/');
+        repoCommits = await restGet(token, `/repos/${owner}/${name}/commits?author=${encodeURIComponent(login)}&per_page=100`);
+      }
+      for (const pr of closedPrs) {
+        if (closedByCommit(pr) || matchesDefaultBranchCommit(pr, repoCommits)) {
+          acceptedPrs.push(pr);
+        }
       }
     }
 
