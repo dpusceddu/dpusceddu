@@ -1,8 +1,4 @@
-# Hi, I'm Daniele 👋
-
-ETH Zürich Cyber Security · armasuisse CYD Fellow
-
-## Notable Open-Source Contributions
+### Notable Open-Source Contributions
 
 <!-- CONTRIBUTIONS:START -->
 <p align="left">
