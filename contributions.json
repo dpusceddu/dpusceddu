@@ -1,0 +1,9 @@
+{
+  "user": "dpusceddu",
+  "minStars": 100,
+  "maxVisible": 6,
+  "includeOpenPrs": false,
+  "includeIssueCounts": true,
+  "pin": [],
+  "hide": []
+}
