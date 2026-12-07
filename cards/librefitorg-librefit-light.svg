@@ -1,26 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="410" height="106" viewBox="0 0 410 106" role="img" aria-label="LibreFitOrg/LibreFit: Reorderable exercises in routines and workouts">
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="106" viewBox="0 0 400 106" role="img" aria-label="LibreFitOrg/LibreFit: Reorderable exercises in routines and workouts">
   <title>LibreFitOrg/LibreFit — Reorderable exercises in routines and workouts</title>
   <style>
     text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }
   </style>
-  <rect x="0.5" y="0.5" width="409" height="105" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="399" height="105" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
   <clipPath id="av-librefitorg-librefit-light"><rect x="16" y="15" width="20" height="20" rx="5"/></clipPath>
       <rect x="16" y="15" width="20" height="20" rx="5" fill="#f6f8fa"/>
       <image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAC+0lEQVR4nOyawUsbTxTHZ+OaaH4/K4YkFWUjRPFoqaEnL6UYMHhqYzyIBwuiCF68Cz30LxAEb55cxkPai0jwD/CgpR60xFwkB+2qiasbtrtENE0x7BOr1e6Ioxv6PnP5vn2zu/MJOxsIEcvlMqlmXBBQAAVQAAVQAAVQAAVQAAWqSKBQKGxvbx8dHcGBe6IoSiaTMU0TDjBSZqdUKk1PT4fD4VCFsbEx0zShycDh4WE8Hg9V6OzsnJ2dhQ4DBAIDsiyHfmdmZgaaDExOTsIFLDY2NqBpl/s8Qul0GqLF+vo6RAbW1tYgWmxtbUHkvweucnZ2BpH7WVwEnnCIEG4lm80uLi7mcjlJkoaHh4PBIHR4sbOzQylVVVWSpKGhoebmZuiwC2xubiYSiWKxeFEQsrCwsLS0BE0upNPpeDx++VallC4vL9/xqf3lEZqfn79cPSFEVVVKKVRcmJubu/qdkMvlkskkVOwC+/v7EC00TYPIhZOTE4gWiqJAZBdwPijw1AKi3Yk2xnmZyAfatx/FO35tFQXh1bO6t8FGl9MEzNLP11+zX/Ti9cafxrtA4VNXCCpnPELygWZz9YSQz3l9VTOgcobA99NziLZQGOdzF6h3CRC5zOcukHje+F+N3TVJHvGN73+onLGJw/Xu1Uj4YzafMU/veAvVEPKyoe5DOOitcTlLgBDyoqEu2SVB9Ui4Hvh6hKAAClwV8Hq9EC1E8SG3zU1qa2sh3roGBoFYLAbxYgiCEI1GoeJCf3//tTv29fVBxf4WGhwcNAyDUprP51tbW8fHx3t6elKpFPQfnoGBAV3XZVk+Pj5uaWmZmJjo7u6GJrsAIeR9BageA6Y7umzNcjD/pEBTUxNEi/b2dogM3DwrEAhA5CkwMjLS1tYGFfH5fKOjo1AxMDU15Xa7oSKRSKS3txcquwj3+7uNYRipVGp3d9fv98diMb/fDx029vb2VlZWdF3v6OiIRqMejwc6nAWqew+gAAqgAAqgAAqgAAqgAAqgQEXg1wDD8h3xNOLP4AAAAABJRU5ErkJggg==" x="16" y="15" width="20" height="20" clip-path="url(#av-librefitorg-librefit-light)" preserveAspectRatio="xMidYMid slice"/>
   <text x="44" y="30" font-size="13.5" font-weight="600" fill="#0969da">LibreFitOrg/LibreFit</text>
-  <g transform="translate(356, 18)">
+  <g transform="translate(346, 18)">
     <g transform="scale(0.82)" fill="#57606a">
       <path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Zm0 2.445L6.615 5.5a.75.75 0 0 1-.564.41l-3.097.45 2.24 2.184a.75.75 0 0 1 .216.664l-.528 3.084 2.769-1.456a.75.75 0 0 1 .698 0l2.77 1.456-.53-3.084a.75.75 0 0 1 .216-.664l2.24-2.183-3.096-.45a.75.75 0 0 1-.564-.41L8 2.694Z"/>
     </g>
   </g>
-  <text x="394" y="29.5" text-anchor="end" font-size="12" font-weight="500" fill="#57606a">259</text>
+  <text x="384" y="29.5" text-anchor="end" font-size="12" font-weight="500" fill="#57606a">259</text>
   <text x="16" y="54" font-size="12.5" fill="#57606a">Reorderable exercises in routines and workouts</text>
   <g transform="translate(16, 78)">
       <circle cx="5" cy="5" r="4.5" fill="#A97BFF"/>
       <text x="15" y="9" font-size="12" fill="#57606a">Kotlin</text>
     </g>
   
-    <g transform="translate(324, 72)">
+    <g transform="translate(314, 72)">
       <rect width="70" height="22" rx="11" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
       <g transform="translate(7, 5) scale(0.75)" fill="#57606a">
         <path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/>
@@ -28,7 +28,7 @@
       </g>
       <text x="22" y="15" font-size="11.5" font-weight="500" fill="#57606a">1 issue</text>
     </g>
-    <g transform="translate(262, 72)">
+    <g transform="translate(252, 72)">
       <rect width="56" height="22" rx="11" fill="#fbefff" stroke="#d8b9ff" stroke-width="1"/>
       <g transform="translate(7, 5) scale(0.75)" fill="#8250df">
         <path d="M5.45 5.154A4.25 4.25 0 0 0 9.25 7.5h1.378a2.251 2.251 0 1 1 0 1.5H9.25A5.734 5.734 0 0 1 5 7.123v3.505a2.25 2.25 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.95-.218ZM4.25 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm8.5-4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z"/>

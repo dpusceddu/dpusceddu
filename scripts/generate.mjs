@@ -306,7 +306,7 @@ const THEMES = {
 
 function renderCardSvg(item, mode) {
   const t = THEMES[mode];
-  const W = 410;
+  const W = 400;
   const H = 106;
   const padX = 16;
 
@@ -410,19 +410,14 @@ function renderCardPictureHtml(item) {
     `  <a href="${item.linkUrl}">`,
     `    <picture>`,
     `      <source media="(prefers-color-scheme: dark)" srcset="./cards/${slug}-dark.svg" />`,
-    `      <img src="./cards/${slug}-light.svg" width="49%" alt="${alt}" />`,
+    `      <img src="./cards/${slug}-light.svg" width="400" alt="${alt}" />`,
     `    </picture>`,
     `  </a>`,
   ].join('\n');
 }
 
 function renderGridHtml(items) {
-  const rows = [];
-  for (let i = 0; i < items.length; i += 2) {
-    const pair = items.slice(i, i + 2).map(renderCardPictureHtml).join('\n');
-    rows.push(`<p align="left">\n${pair}\n</p>`);
-  }
-  return rows.join('\n');
+  return `<p align="left">\n${items.map(renderCardPictureHtml).join('\n')}\n</p>`;
 }
 
 function buildReadmeBlock(items, maxVisible) {
