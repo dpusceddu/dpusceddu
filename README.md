@@ -1,4 +1,5 @@
 ### Notable Open-Source Contributions
+Merged pull requests, sorted by repository star count.
 
 <!-- CONTRIBUTIONS:START -->
 <p align="left">
