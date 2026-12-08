@@ -79,43 +79,58 @@ async function fetchAvatarDataUri(url) {
 }
 
 async function fetchCommittedRepos(token, login) {
-  const repos = new Map();
-  let after = null;
-  while (true) {
-    const data = await graphql(
-      token,
-      `query($login: String!, $after: String) {
-        user(login: $login) {
-          repositoriesContributedTo(
-            first: 100
-            after: $after
-            contributionTypes: [COMMIT]
-            includeUserRepositories: false
-          ) {
-            pageInfo { hasNextPage endCursor }
-            nodes {
-              nameWithOwner
-              url
-              stargazerCount
-              isPrivate
-              primaryLanguage { name color }
-              owner { login avatarUrl __typename }
-            }
-          }
-        }
-      }`,
-      { login, after },
-    );
-    const conn = data.user.repositoriesContributedTo;
-    for (const r of conn.nodes) {
-      if (!r || r.isPrivate) continue;
-      if (r.owner.login.toLowerCase() === login.toLowerCase()) continue;
-      repos.set(r.nameWithOwner.toLowerCase(), r);
-    }
-    if (!conn.pageInfo.hasNextPage) break;
-    after = conn.pageInfo.endCursor;
+  const { user } = await graphql(
+    token,
+    `query($login: String!) { user(login: $login) { createdAt } }`,
+    { login },
+  );
+  const created = new Date(user.createdAt);
+  const now = new Date();
+  const ranges = [];
+  for (let y = created.getUTCFullYear(); y <= now.getUTCFullYear(); y++) {
+    const start = new Date(Date.UTC(y, 0, 1));
+    const end = new Date(Date.UTC(y, 11, 31, 23, 59, 59));
+    ranges.push({
+      from: (start < created ? created : start).toISOString(),
+      to: (end > now ? now : end).toISOString(),
+    });
   }
-  return repos;
+
+  const committed = new Set();
+  for (let i = 0; i < ranges.length; i += 4) {
+    const batch = ranges.slice(i, i + 4);
+    const results = await Promise.all(
+      batch.map(({ from, to }) =>
+        graphql(
+          token,
+          `query($login: String!, $from: DateTime!, $to: DateTime!) {
+            user(login: $login) {
+              contributionsCollection(from: $from, to: $to) {
+                commitContributionsByRepository(maxRepositories: 100) {
+                  repository {
+                    nameWithOwner
+                    isPrivate
+                    owner { login }
+                  }
+                }
+              }
+            }
+          }`,
+          { login, from, to },
+        ),
+      ),
+    );
+    for (const data of results) {
+      const items = data.user.contributionsCollection.commitContributionsByRepository || [];
+      for (const item of items) {
+        const r = item?.repository;
+        if (!r || r.isPrivate) continue;
+        if (r.owner.login.toLowerCase() === login.toLowerCase()) continue;
+        committed.add(r.nameWithOwner.toLowerCase());
+      }
+    }
+  }
+  return committed;
 }
 
 async function fetchPullRequests(token, login) {
@@ -461,14 +476,13 @@ async function main() {
     prsByRepo.get(key).push(pr);
   }
 
-  // Candidate repos: any repo with a MERGED PR (or OPEN if enabled), OR a COMMIT on default branch
-  const repoKeys = new Set([...committedRepos.keys(), ...prsByRepo.keys()]);
+  // Candidate repos: external repos with merged PRs (or commit-verified closed PRs)
   const candidates = [];
 
-  for (const key of repoKeys) {
+  for (const [key, repoPrs] of prsByRepo.entries()) {
     if (hideSet.has(key)) continue;
 
-    const repoPrs = prsByRepo.get(key) || [];
+    const repoMeta = repoPrs[0].repository;
     const mergedPrs = repoPrs.filter((p) => p.state === 'MERGED');
     const openPrs = includeOpenPrs ? repoPrs.filter((p) => p.state === 'OPEN') : [];
     const hasDefaultBranchCommit = committedRepos.has(key);
@@ -476,14 +490,14 @@ async function main() {
     const acceptedPrs = [...mergedPrs, ...openPrs];
     // Handle upstream mirror / cherry-pick workflows (e.g. NSA Ghidra) where a commit
     // lands on the default branch and GitHub marks the PR as CLOSED instead of MERGED.
-    // Only count a closed PR if GitHub links its closing commit OR it matches one of
-    // the author's landed commits on the default branch (so rejected PRs stay excluded).
+    // Because committedRepos is queried all-time via yearly contributionsCollection,
+    // this never expires and guarantees you actually authored a default-branch commit.
     if (hasDefaultBranchCommit) {
       const closedPrs = repoPrs.filter((p) => p.state === 'CLOSED');
       const needsCommitLookup = closedPrs.filter((p) => !closedByCommit(p));
       let repoCommits = null;
       if (needsCommitLookup.length > 0) {
-        const [owner, name] = committedRepos.get(key).nameWithOwner.split('/');
+        const [owner, name] = repoMeta.nameWithOwner.split('/');
         repoCommits = await restGet(token, `/repos/${owner}/${name}/commits?author=${encodeURIComponent(login)}&per_page=100`);
       }
       for (const pr of closedPrs) {
@@ -493,28 +507,15 @@ async function main() {
       }
     }
 
-    if (acceptedPrs.length === 0 && !hasDefaultBranchCommit) continue;
-
-    const repoMeta = committedRepos.get(key) || repoPrs[0].repository;
+    if (acceptedPrs.length === 0) continue;
     if (repoMeta.stargazerCount < minStars && !pinSet.has(key)) continue;
 
-    let headline = '';
-    let linkUrl = repoMeta.url;
-
-    if (acceptedPrs.length > 0) {
-      // Most recent accepted PR first
-      acceptedPrs.sort((a, b) => new Date(b.mergedAt || b.closedAt || b.createdAt) - new Date(a.mergedAt || a.closedAt || a.createdAt));
-      headline = acceptedPrs[0].title;
-      linkUrl = acceptedPrs.length === 1
-        ? acceptedPrs[0].url
-        : `${repoMeta.url}/pulls?q=${encodeURIComponent(`author:${login}`)}`;
-    } else {
-      // Direct commit without PR
-      const [owner, name] = repoMeta.nameWithOwner.split('/');
-      const commits = await restGet(token, `/repos/${owner}/${name}/commits?author=${encodeURIComponent(login)}&per_page=1`);
-      headline = commits?.[0]?.commit?.message?.split('\n')[0] || 'Committed to default branch';
-      linkUrl = `${repoMeta.url}/commits?author=${encodeURIComponent(login)}`;
-    }
+    // Most recent accepted PR first
+    acceptedPrs.sort((a, b) => new Date(b.mergedAt || b.closedAt || b.createdAt) - new Date(a.mergedAt || a.closedAt || a.createdAt));
+    const headline = acceptedPrs[0].title;
+    const linkUrl = acceptedPrs.length === 1
+      ? acceptedPrs[0].url
+      : `${repoMeta.url}/pulls?q=${encodeURIComponent(`author:${login}`)}`;
 
     candidates.push({
       key,
