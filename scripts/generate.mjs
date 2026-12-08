@@ -366,9 +366,8 @@ function renderCardSvg(item, mode) {
   }
 
   {
-    const prLabel = item.prCount > 0
-      ? `${item.prCount} ${item.prCount === 1 ? 'PR' : 'PRs'}`
-      : 'landed';
+    const basePr = `${item.prCount} ${item.prCount === 1 ? 'PR' : 'PRs'}`;
+    const prLabel = item.cherryPicked ? `${basePr} (cherry-picked)` : basePr;
     const textW = Math.ceil(measureText(prLabel, 11.5));
     const pillW = 21 + textW + 10;
     const x = rightCursor - pillW;
@@ -528,6 +527,7 @@ async function main() {
       language: repoMeta.primaryLanguage,
       headline,
       prCount: acceptedPrs.length,
+      cherryPicked: acceptedPrs.every((p) => p.state === 'CLOSED'),
       issueCount: includeIssueCounts ? (issueCounts.get(key) || 0) : 0,
     });
   }
