@@ -15,6 +15,12 @@ Merged pull requests, sorted by repository star count.
       <img src="./cards/stashapp-stash-light.svg" width="400" alt="stashapp/stash — Fix A/V desync after seeking when video is stream-copied" />
     </picture>
   </a>
+  <a href="https://github.com/miniflux/v2/pull/4763">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./cards/miniflux-v2-dark.svg" />
+      <img src="./cards/miniflux-v2-light.svg" width="400" alt="miniflux/v2 — feat(integration): support per-feed Gotify routing" />
+    </picture>
+  </a>
   <a href="https://github.com/bethington/ghidra-mcp/pull/299">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./cards/bethington-ghidra-mcp-dark.svg" />
@@ -33,6 +39,13 @@ Merged pull requests, sorted by repository star count.
       <img src="./cards/librefitorg-librefit-light.svg" width="400" alt="LibreFitOrg/LibreFit — Reorderable exercises in routines and workouts" />
     </picture>
   </a>
+</p>
+
+<details>
+<summary>Show 1 more contribution</summary>
+<br />
+
+<p align="left">
   <a href="https://github.com/van-geaux/lagrange-reader/pull/436">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./cards/van-geaux-lagrange-reader-dark.svg" />
@@ -40,4 +53,6 @@ Merged pull requests, sorted by repository star count.
     </picture>
   </a>
 </p>
+
+</details>
 <!-- CONTRIBUTIONS:END -->
